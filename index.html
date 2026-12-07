@@ -92,7 +92,15 @@ section{padding:72px 0}
 
 /* jobs list */
 .joblist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:0 auto}
-.joblist span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;color:var(--navy)}
+.joblist span,.joblist button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.92rem;color:var(--navy)}
+.joblist button{cursor:pointer}.joblist button:hover{border-color:var(--blue);color:var(--blue)}
+.howwrap{display:grid;grid-template-columns:290px 1fr;gap:48px;align-items:center;max-width:980px;margin:0 auto}
+.howwrap .steps{grid-template-columns:1fr;gap:14px}
+.howwrap .step{padding:18px 20px}
+.demo{width:270px;margin:0 auto;border:10px solid #0f1a2e;border-radius:40px;overflow:hidden;aspect-ratio:390/844;background:#fff;box-shadow:0 30px 60px rgba(23,50,92,.25)}
+.demo video{width:100%;height:100%;display:block;object-fit:cover}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(36,89,214,.55)}50%{box-shadow:0 0 0 12px rgba(36,89,214,0)}}
+.pulse{animation:pulse 1.1s ease 3}
 
 /* builder */
 #crea{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:60px}
@@ -249,6 +257,8 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
   .hero-visual img{width:60%}
   .badge{width:100px;height:100px}.badge b{font-size:1.5rem}
   .probs,.steps{grid-template-columns:1fr}
+  .howwrap{grid-template-columns:1fr;gap:28px}
+  .demo{width:250px}
   .preview{display:none}
   .mprev{display:block}
   .mbar{display:flex}
@@ -318,10 +328,14 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
   <div class="wrap">
     <h2 class="center">Come funziona</h2>
     <p class="sub center">Tutto dal telefono, in pochi minuti. Senza registrarti.</p>
+    <div class="howwrap">
+    <div class="demo"><video id="demoVid" src="img/demo.mp4" poster="img/demo.jpg" muted loop playsinline preload="none" aria-label="Video: come si crea un CV con CV Pronto"></video></div>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Scegli il tuo lavoro</h3><p>Cameriere, magazziniere, badante, impiegata, OSS… Il CV si riempie con profilo e competenze già scritti per quel lavoro.</p></div>
       <div class="step"><div class="n">2</div><h3>Aggiungi i tuoi dati</h3><p>Nome, contatti, esperienze e studi. Puoi cambiare ogni frase, aggiungere la foto e scegliere modello e colore.</p></div>
       <div class="step"><div class="n">3</div><h3>Guarda l'anteprima e scarica</h3><p>L'anteprima è gratis. Con il codice scarichi il CV in PDF e la lettera di presentazione, pronti da inviare.</p></div>
+      <a class="btn btn-blue" href="#crea" style="justify-self:start">Prova ora, è gratis →</a>
+    </div>
     </div>
   </div>
 </section>
@@ -329,7 +343,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
 <section class="white" style="padding-top:56px;padding-bottom:56px">
   <div class="wrap">
     <h2 class="center">Frasi pronte per il tuo lavoro</h2>
-    <p class="sub center">E se il tuo lavoro non c'è, scegli «Altro» e scrivilo tu.</p>
+    <p class="sub center">Tocca il tuo lavoro per iniziare subito. Se non c'è, scegli «Altro» e scrivilo tu.</p>
     <div class="joblist" id="jobList"></div>
   </div>
 </section>
@@ -346,14 +360,14 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
         <!-- 1 -->
         <div class="pane" data-step="1">
           <h3>Che lavoro cerchi?</h3>
-          <p class="hint">Scegli il lavoro: profilo e competenze si compilano da soli. Potrai cambiarli quando vuoi.</p>
+          <p class="hint">Tocca il tuo lavoro: profilo e competenze si compilano da soli. Potrai cambiarli quando vuoi.</p>
+          <div class="field" style="max-width:340px"><span class="lbl">Sei…</span><div class="seg" id="sex"><button type="button" data-v="m">Uomo</button><button type="button" data-v="f">Donna</button></div></div>
           <div id="jobPick"></div>
           <div class="field" id="altroBox" style="display:none;margin-top:12px"><label for="altroIn">Scrivi il lavoro che cerchi</label><input type="text" id="altroIn" maxlength="50" placeholder="es. Addetta all'infanzia"></div>
-          <div class="row2" style="margin-top:16px">
-            <div class="field"><span class="lbl">Sei…</span><div class="seg" id="sex"><button type="button" data-v="m">Uomo</button><button type="button" data-v="f">Donna</button></div></div>
+          <div id="afterJob" style="margin-top:16px">
             <div class="field"><span class="lbl">Esperienza in questo lavoro</span><div class="seg" id="expd"><button type="button" data-v="1">Sì</button><button type="button" data-v="0">Poca o nessuna</button></div></div>
+            <div class="field"><label for="titolo">Titolo sotto il tuo nome</label><input type="text" id="titolo" maxlength="60"></div>
           </div>
-          <div class="field"><label for="titolo">Titolo sotto il tuo nome</label><input type="text" id="titolo" maxlength="60"></div>
         </div>
 
         <!-- 2 -->
@@ -505,11 +519,11 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
     <div>Il curriculum pronto in 5 minuti, dal telefono. Progetto di un privato, vendita occasionale di contenuti digitali.</div>
     <div class="foot-links"><a href="#" data-open-help>❓ Guida e aiuto</a><a href="#" data-open-help="report">⚠️ Segnala un problema</a><a href="#faq">Domande frequenti</a><a href="#" data-open-pay>Inserisci il codice</a></div>
     <div id="footContact"></div>
-    <div class="small" style="color:#9fb0cf">Il contenuto digitale è disponibile subito dopo l'attivazione del codice: con l'utilizzo del codice il diritto di recesso non si applica (art. 59 Codice del Consumo). Nessun cookie, nessun tracciamento.</div>
+    <div class="small" style="color:#9fb0cf">Il contenuto digitale è disponibile subito dopo l'attivazione del codice: con l'utilizzo del codice il diritto di recesso non si applica (art. 59 Codice del Consumo). Nessun cookie. Contiamo solo quante persone visitano il sito, in forma anonima: i dati del tuo CV non escono mai dal tuo telefono.</div>
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn btn-blue" href="#crea" id="mbarCta">📄 Crea il CV gratis</a><button type="button" class="btn btn-ghost" id="mbarPrev" style="display:none;flex:0 0 auto">👁 Anteprima</button></div>
+<div class="mbar" id="mbar"><a class="btn btn-blue" href="#crea" id="mbarCta">📄 Crea il CV gratis</a><button type="button" class="btn btn-ghost" id="mbarPrev" style="display:none;flex:0 0 auto">👁 Anteprima</button><button type="button" class="btn btn-blue" id="mbarNext" style="display:none">Avanti →</button></div>
 
 <!-- preview modal (mobile) -->
 <div class="modal wide" id="prevModal" role="dialog" aria-modal="true">
@@ -806,6 +820,24 @@ const STEPS=["Lavoro","Dati","Esperienze","Studi","Competenze","Scarica"];
 const DISPL={"Disponibile da subito":"a iniziare da subito","Full time":"a lavorare a tempo pieno","Part time":"anche part time","Turni, anche notturni":"a lavorare su turni, anche notturni","Weekend e festivi":"a lavorare nei weekend e nei giorni festivi","Trasferte":"a trasferte","Lavoro stagionale":"anche per lavori stagionali","Convivenza":"alla convivenza"};
 const GDPR="Autorizzo il trattamento dei dati personali contenuti nel mio curriculum vitae ai sensi del D.Lgs. 196/2003 e del Regolamento UE 2016/679 (GDPR).";
 
+/* ================= anonymous visit counter =================
+   Only counts how many times something happens (no cookies, no personal data, nothing from the CV).
+   Runs only on the published site, never on local tests. */
+const CNT_NS="cvp-k7r2m9";
+function count(k){
+  try{
+    if(!/github\.io$/.test(location.hostname)) return;
+    const f="cvc_"+k; if(sessionStorage.getItem(f)) return; sessionStorage.setItem(f,"1");
+    fetch(`https://abacus.jasoncameron.dev/hit/${CNT_NS}/${k}`,{mode:"cors",keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+function countVisit(){
+  const day=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
+  count("visite"); count("giorno-"+day);
+  const src=new URLSearchParams(location.search).get("da"); if(src&&/^[a-z0-9-]{2,30}$/i.test(src)) count("da-"+src.toLowerCase());
+  if(/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent)) count("da-facebook-app");
+}
+
 /* ================= state ================= */
 const blankExp=()=>({r:"",a:"",c:"",da:"",al:"",cur:false,d:""});
 const blankEdu=()=>({t:"",s:"",a:""});
@@ -1068,7 +1100,17 @@ function renderJobPick(){
 function pickJob(id){
   S.job=id; S.titoloEd=false; S.profEd=false;
   applyAuto(true); renderJobPick(); renderComps(); renderExps(); refreshAutoFields(); changed();
+  count("iniziato");
   if(id==="altro") setTimeout(()=>$("#altroIn").focus(),50);
+  else setTimeout(()=>{const y=$("#afterJob").getBoundingClientRect().top+scrollY-120; scrollTo({top:y,behavior:"smooth"}); pulseNext();},150);
+}
+function pulseNext(){[$("#nextBtn"),$("#mbarNext")].forEach(b=>{if(!b)return;b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse");});}
+let inBuilder=false;
+function updMbar(){
+  $("#mbarCta").style.display=inBuilder?"none":"";
+  $("#mbarPrev").style.display=inBuilder?"":"none";
+  const n=$("#mbarNext"); n.style.display=inBuilder?"":"none";
+  n.textContent=S.step===6?"⬇️ Scarica il CV":"Avanti →";
 }
 function renderComps(){
   const box=$("#compChips"); box.innerHTML="";
@@ -1167,7 +1209,8 @@ function go(n,scroll=true){
   $("#prevBtn").style.visibility=S.step===1?"hidden":"visible";
   $("#nextBtn").style.display=S.step===6?"none":"";
   renderProg();
-  if(S.step===6) paint();
+  if(S.step===6){paint();count("passo6");}
+  updMbar();
   if(scroll){const y=$("#prog").getBoundingClientRect().top+scrollY-80; if(Math.abs(scrollY-y)>40) scrollTo({top:y,behavior:"smooth"});}
 }
 function flash(el){el.animate([{outline:"3px solid #d23b3b",outlineOffset:"4px"},{outline:"3px solid transparent",outlineOffset:"4px"}],{duration:1200});}
@@ -1180,7 +1223,7 @@ async function tryCode(code,silent){
   if(normCode(code).length<8){if(!silent)showMsg("Controlla il codice: è nel formato CV-XXXX-XXXX","err");return false;}
   if(HASHES.has(await codeHash(code))){
     document.body.classList.add("unlocked"); localStorage.setItem("cvp_code",normCode(code));
-    if(!silent){showMsg("Codice attivato! Ora puoi scaricare CV e lettera 🎉","ok");setTimeout(()=>{closeAll();go(6,false);$("#crea").scrollIntoView();},900);}
+    if(!silent){count("codice-attivato");showMsg("Codice attivato! Ora puoi scaricare CV e lettera 🎉","ok");setTimeout(()=>{closeAll();go(6,false);$("#crea").scrollIntoView();},900);}
     schedule(); return true;
   }
   if(!silent) showMsg("Codice non valido. Controlla di averlo copiato bene.","err"); return false;
@@ -1199,7 +1242,7 @@ function updatePay(){
   $("#ppBox").style.display=payWay==="paypal"?"block":"none";
   setSeg("payWay",payWay);
 }
-function openPay(){closeAll();updatePay();$("#codeMsg").textContent="";$("#payModal").classList.add("open");}
+function openPay(){count("pagamento");closeAll();updatePay();$("#codeMsg").textContent="";$("#payModal").classList.add("open");}
 function closeAll(){$$(".modal.open").forEach(m=>m.classList.remove("open"));}
 
 /* help + report */
@@ -1218,6 +1261,7 @@ async function download(kind){
   if(!clean(S.nome)){alert("Scrivi prima il tuo nome nel passaggio «Dati» 🙂");go(2);setTimeout(()=>$("#nome").focus(),300);return;}
   const b=kind==="cv"?$("#dlCv"):$("#dlLet"), old=b.textContent; b.disabled=true; b.textContent="Preparo il PDF…";
   try{
+    count(kind==="cv"?"download-cv":"download-lettera");
     await libs(); const d=data(); const nm=[d.nome,d.cognome].map(clean).filter(Boolean).join("_").replace(/[^\wÀ-ÿ]+/g,"_");
     const def=kind==="cv"?cvDef(d,false):letDef(d,false);
     pdfMake.createPdf(def).download(kind==="cv"?`CV_${nm}.pdf`:`Lettera_presentazione_${nm}.pdf`);
@@ -1227,7 +1271,7 @@ async function download(kind){
 
 /* ================= init ================= */
 (function init(){
-  $("#jobList").innerHTML=JOBS.filter(j=>j.id!=="altro").map(j=>`<span>${esc(Gx(j.t,"m"))}</span>`).join("")+"<span>…e altri</span>";
+  $("#jobList").innerHTML=JOBS.filter(j=>j.id!=="altro").map(j=>`<button type="button" data-job="${j.id}">${esc(Gx(j.t,"m"))}</button>`).join("")+`<button type="button" data-job="altro">…altro (scrivilo tu)</button>`;
   if(!S.job&&!S.touched){S.titolo="";}
   bindVal("titolo","titolo",()=>{S.titoloEd=S.titolo!==autoTitle();if(!S.letEd){S.lettera=genLetter(data());$("#lettera").value=S.lettera;}});
   bindVal("altroIn","altro",()=>{if(!S.titoloEd){S.titolo=autoTitle();$("#titolo").value=S.titolo;}});
@@ -1258,7 +1302,17 @@ async function download(kind){
   $("#btnCode").onclick=async()=>{const b=$("#btnCode");b.disabled=true;await tryCode($("#codeIn").value);b.disabled=false;};
   $("#codeIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btnCode").click();});
   $("#repType").addEventListener("change",updateReport); $("#repText").addEventListener("input",updateReport);
-  $("#mbarPrev").onclick=()=>{closeAll();$("#prevModal").classList.add("open");paint();};
+  $("#mbarNext").onclick=()=>{if(S.step===6) download("cv"); else go(S.step+1);};
+  $("#btnWa").addEventListener("click",()=>count("click-whatsapp"));
+  $("#btnPP").addEventListener("click",()=>count("click-paypal"));
+  $("#btnReport").addEventListener("click",()=>count("segnalazione"));
+  $("#jobList").addEventListener("click",e=>{const b=e.target.closest("[data-job]"); if(!b) return;
+    if(S.step!==1) go(1,false); pickJob(b.dataset.job);
+    const y=$("#prog").getBoundingClientRect().top+scrollY-80; scrollTo({top:y,behavior:"smooth"});});
+  const dv=$("#demoVid"); if(dv&&"IntersectionObserver" in window){
+    new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){dv.preload="auto";dv.play().catch(()=>{});}else dv.pause();}),{threshold:.3}).observe(dv);}
+  countVisit();
+  $("#mbarPrev").onclick=()=>{count("anteprima");closeAll();$("#prevModal").classList.add("open");paint();};
   document.addEventListener("click",e=>{
     const h=e.target.closest("[data-open-help]"); if(h){e.preventDefault();openHelp(h.dataset.openHelp,h.dataset.type);return;}
     if(e.target.closest("[data-open-pay]")){e.preventDefault();openPay();return;}
@@ -1270,7 +1324,7 @@ async function download(kind){
   if(inApp()) $("#iab").style.display="block";
   if(S.job){ if(!S.titolo) S.titolo=autoTitle(); if(!S.profilo) S.profilo=autoProfile(); if(!S.lettera) S.lettera=genLetter(data()); }
   refreshAutoFields(); renderJobPick(); renderComps(); renderDisp(); renderExps(); renderEdus(); renderLangs(); renderStyle(); go(S.step||1,false);
-  const io=new IntersectionObserver(es=>es.forEach(en=>{const inB=en.isIntersecting;$("#mbarCta").style.display=inB?"none":"";$("#mbarPrev").style.display=inB?"":"none";$("#mbarPrev").style.flex=inB?"1":"0 0 auto";}),{threshold:.05});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{inBuilder=en.isIntersecting;updMbar();}),{threshold:.05});
   io.observe($("#crea"));
   const saved=localStorage.getItem("cvp_code"); if(saved) tryCode(saved,true);
   const start=()=>{renderPreview();};
