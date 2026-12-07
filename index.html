@@ -820,20 +820,28 @@ const STEPS=["Lavoro","Dati","Esperienze","Studi","Competenze","Scarica"];
 const DISPL={"Disponibile da subito":"a iniziare da subito","Full time":"a lavorare a tempo pieno","Part time":"anche part time","Turni, anche notturni":"a lavorare su turni, anche notturni","Weekend e festivi":"a lavorare nei weekend e nei giorni festivi","Trasferte":"a trasferte","Lavoro stagionale":"anche per lavori stagionali","Convivenza":"alla convivenza"};
 const GDPR="Autorizzo il trattamento dei dati personali contenuti nel mio curriculum vitae ai sensi del D.Lgs. 196/2003 e del Regolamento UE 2016/679 (GDPR).";
 
-/* ================= anonymous visit counter =================
-   Only counts how many times something happens (no cookies, no personal data, nothing from the CV).
+/* ================= anonymous visit counter (GoatCounter) =================
+   GoatCounter: no cookies, no personal data, nothing from the CV.
+   The page view is counted by count.js; the steps below are counted as "events".
    Runs only on the published site, never on local tests. */
-const CNT_NS="cvp-k7r2m9";
+const GC_URL="https://cvpronto.goatcounter.com/count";
+const GC_EVENTS={"iniziato":"Ha scelto un lavoro (iniziato il CV)","anteprima":"Ha aperto l'anteprima","passo6":"Arrivato al passo Scarica","pagamento":"Ha aperto la finestra di pagamento","click-whatsapp":"Ha premuto Paga tramite WhatsApp","click-paypal":"Ha premuto Paga con PayPal","codice-attivato":"Ha attivato un codice","download-cv":"Ha scaricato il CV","download-lettera":"Ha scaricato la lettera","segnalazione":"Ha segnalato un problema","da-facebook-app":"Arrivato dall'app Facebook/Instagram"};
+let gcQueue=[];
+const onPublicSite=()=>/github\.io$/.test(location.hostname);
 function count(k){
   try{
-    if(!/github\.io$/.test(location.hostname)) return;
+    if(!onPublicSite()) return;
     const f="cvc_"+k; if(sessionStorage.getItem(f)) return; sessionStorage.setItem(f,"1");
-    fetch(`https://abacus.jasoncameron.dev/hit/${CNT_NS}/${k}`,{mode:"cors",keepalive:true}).catch(()=>{});
+    const send=()=>window.goatcounter.count({path:k,title:GC_EVENTS[k]||k,event:true});
+    if(window.goatcounter&&window.goatcounter.count) send(); else gcQueue.push(send);
   }catch(e){}
 }
 function countVisit(){
-  const day=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
-  count("visite"); count("giorno-"+day);
+  if(!onPublicSite()) return;
+  const s=document.createElement("script");
+  s.async=true; s.src="https://gc.zgo.at/count.js"; s.dataset.goatcounter=GC_URL;
+  s.onload=()=>{gcQueue.forEach(f=>{try{f();}catch(e){}}); gcQueue=[];};
+  document.head.appendChild(s);
   const src=new URLSearchParams(location.search).get("da"); if(src&&/^[a-z0-9-]{2,30}$/i.test(src)) count("da-"+src.toLowerCase());
   if(/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent)) count("da-facebook-app");
 }

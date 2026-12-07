@@ -5,60 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Statistiche · CV Pronto</title>
-<style>
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f5fa;color:#14213d}
-.wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
-h1{font-size:1.5rem;margin:0 0 4px}
-.sub{color:#55627a;margin:0 0 18px;font-size:.92rem}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.card{background:#fff;border:1px solid #e1e6f0;border-radius:14px;padding:14px 16px}
-.card b{display:block;font-size:2rem;color:#17325c}
-.card span{color:#55627a;font-size:.88rem}
-h2{font-size:1.05rem;margin:22px 0 8px}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e1e6f0;border-radius:14px;overflow:hidden}
-td,th{padding:10px 14px;border-bottom:1px solid #eef1f6;text-align:left;font-size:.95rem}
-td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-td.p{text-align:right;color:#55627a;width:70px;font-variant-numeric:tabular-nums}
-.bar{height:8px;background:#2459d6;border-radius:4px;min-width:2px}
-button{margin-top:16px;padding:12px 18px;border:0;border-radius:999px;background:#2459d6;color:#fff;font-weight:700;font-size:1rem}
-.note{color:#55627a;font-size:.82rem;margin-top:18px;line-height:1.45}
-</style>
+<meta http-equiv="refresh" content="0; url=https://cvpronto.goatcounter.com/">
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f5fa;color:#14213d;text-align:center;padding:60px 20px}a{color:#2459d6;font-weight:700}</style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Statistiche CV Pronto</h1>
-  <p class="sub" id="upd">Carico i numeri…</p>
-  <div class="big">
-    <div class="card"><b id="kOggi">–</b><span>visite oggi</span></div>
-    <div class="card"><b id="kTot">–</b><span>visite totali</span></div>
-  </div>
-  <h2>Cosa fanno i visitatori (totale)</h2>
-  <table id="funnel"></table>
-  <h2>Visite degli ultimi 14 giorni</h2>
-  <table id="days"></table>
-  <button onclick="load()">↻ Aggiorna</button>
-  <p class="note">Ogni persona conta una volta per ogni passaggio, per ogni apertura del sito. I numeri sono anonimi: non sappiamo chi sono le persone e i dati dei CV non escono dai loro telefoni. Le visite fatte con l'app di Facebook o Instagram sono anche nella riga «Arrivati dall'app Facebook/Instagram».</p>
-</div>
-<script>
-const NS="cvp-k7r2m9", API="https://abacus.jasoncameron.dev/get/"+NS+"/";
-const STEPS=[["visite","Hanno aperto il sito"],["iniziato","Hanno scelto un lavoro (iniziato il CV)"],["anteprima","Hanno aperto l'anteprima (telefono)"],["passo6","Sono arrivati al passo «Scarica»"],["pagamento","Hanno aperto la finestra di pagamento"],["click-whatsapp","Hanno premuto «Paga tramite WhatsApp»"],["click-paypal","Hanno premuto «Paga con PayPal»"],["codice-attivato","Hanno attivato un codice"],["download-cv","Hanno scaricato il CV"],["download-lettera","Hanno scaricato la lettera"],["segnalazione","Hanno segnalato un problema"],["da-facebook-app","Arrivati dall'app Facebook/Instagram"]];
-async function get(k){try{const r=await fetch(API+k,{cache:"no-store"}); if(!r.ok) return 0; const j=await r.json(); return +j.value||0;}catch(e){return 0;}}
-function day(off){const d=new Date(Date.now()-off*864e5); return d.toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});}
-function fmt(s){const [y,m,d]=s.split("-"); return d+"/"+m;}
-async function load(){
-  document.getElementById("upd").textContent="Carico i numeri…";
-  const vals=await Promise.all(STEPS.map(s=>get(s[0])));
-  const tot=vals[0]||0;
-  document.getElementById("kTot").textContent=tot;
-  document.getElementById("funnel").innerHTML=STEPS.map((s,i)=>`<tr><td>${s[1]}</td><td class="n">${vals[i]}</td><td class="p">${i&&tot?Math.round(vals[i]*100/tot)+"%":""}</td></tr>`).join("");
-  const days=[...Array(14)].map((_,i)=>day(i));
-  const dv=await Promise.all(days.map(d=>get("giorno-"+d)));
-  document.getElementById("kOggi").textContent=dv[0];
-  const mx=Math.max(1,...dv);
-  document.getElementById("days").innerHTML=days.map((d,i)=>`<tr><td style="width:70px">${fmt(d)}</td><td><div class="bar" style="width:${Math.round(dv[i]*100/mx)}%"></div></td><td class="n" style="width:60px">${dv[i]}</td></tr>`).join("");
-  document.getElementById("upd").textContent="Aggiornato alle "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-}
-load();
-</script>
+<p>Le statistiche ora sono su GoatCounter.</p>
+<p><a href="https://cvpronto.goatcounter.com/">Apri le statistiche →</a></p>
 </body>
 </html>
